@@ -1,6 +1,6 @@
 # Skills
 
-71 skills organized by category.
+72 skills organized by category.
 
 - [Design & UI](#design--ui)
 - [Animation & Motion](#animation--motion)
@@ -96,6 +96,7 @@
 - **[research](./research/SKILL.md)** — Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent. *(Model-invoked)*
 - **[teach](./teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace. *(User-invoked)*
 - **[wait-what](./wait-what/SKILL.md)** — Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary. *(User-invoked)*
+- **[swarm](./swarm/SKILL.md)** *(say: "swarm")* — Build a big batch of tickets in one parallel push: an orchestrator, cluster leads and cheap workers in isolated worktrees, one full check at the end, and an optional review loop with a churn guard.
 
 ## Tooling, Setup & Automation
 

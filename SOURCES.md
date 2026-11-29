@@ -120,6 +120,7 @@ Skills written for this repository, not adapted from a template. Unfinished skil
 | Skill | Origin |
 |---|---|
 | [`skills/1password-cli`](skills/1password-cli/SKILL.md) | Original, moved from tools-and-scripts |
+| [`skills/swarm`](skills/swarm/SKILL.md) | Original |
 
 ## License files and extras
 
