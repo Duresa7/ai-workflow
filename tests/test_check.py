@@ -22,7 +22,7 @@ class Repo:
 
     def __init__(self, root: Path) -> None:
         self.root = root
-        self.write("skills/mine/SKILL.md", SKILL.format(name="mine"))
+        self.write("skills/me/mine/SKILL.md", SKILL.format(name="mine"))
         template = SKILL.format(name="tdd").encode()
         self.write("sources/owner/tdd/SKILL.md", template.decode())
         self.lock = {
@@ -54,7 +54,7 @@ class Repo:
             "|---|---|---|---|---|\n"
             f"| [`sources/owner/tdd`](x) | [owner/skills](y) | MIT | `{commit}` | {customized} |\n\n"
             "| Skill | Origin |\n|---|---|\n"
-            f"| [`skills/mine`](z) | Original |\n{extra}",
+            f"| [`skills/me/mine`](z) | Original |\n{extra}",
         )
 
     def problems(self) -> list[str]:
@@ -100,11 +100,11 @@ class CheckTests(unittest.TestCase):
         self.assertProblem("recorded in the lock file but missing")
 
     def test_skill_name_must_match_folder(self) -> None:
-        self.repo.write("skills/mine/SKILL.md", SKILL.format(name="other"))
+        self.repo.write("skills/me/mine/SKILL.md", SKILL.format(name="other"))
         self.assertProblem("expected 'mine'")
 
     def test_template_needs_a_row(self) -> None:
-        self.repo.write("SOURCES.md", "| [`skills/mine`](z) | Original |\n")
+        self.repo.write("SOURCES.md", "| [`skills/me/mine`](z) | Original |\n")
         self.assertProblem("no row for sources/owner/tdd")
 
     def test_row_commit_must_match_lock(self) -> None:
@@ -112,25 +112,33 @@ class CheckTests(unittest.TestCase):
         self.assertProblem("the lock file pins")
 
     def test_untraced_own_skill_fails(self) -> None:
-        self.repo.write("skills/stray/SKILL.md", SKILL.format(name="stray"))
-        self.assertProblem("skills/stray is not traced")
+        self.repo.write("skills/me/stray/SKILL.md", SKILL.format(name="stray"))
+        self.assertProblem("skills/me/stray is not traced")
 
     def test_customized_copy_is_traced(self) -> None:
-        self.repo.write("skills/tdd/SKILL.md", SKILL.format(name="tdd"))
-        self.repo.sources_md(customized="`skills/tdd`")
+        self.repo.write("skills/owner/tdd/SKILL.md", SKILL.format(name="tdd"))
+        self.repo.sources_md(customized="`skills/owner/tdd`")
         self.assertEqual(self.repo.problems(), [])
 
     def test_customized_as_must_exist(self) -> None:
-        self.repo.sources_md(customized="`skills/tdd`")
-        self.assertProblem("customized as skills/tdd, which has no SKILL.md")
+        self.repo.sources_md(customized="`skills/owner/tdd`")
+        self.assertProblem("customized as skills/owner/tdd, which has no SKILL.md")
 
     def test_profile_copy_must_be_traced(self) -> None:
         self.repo.write("profiles/gamedev/profile.toml", 'description = "Games"\ninclude = []\n')
         self.repo.write("profiles/gamedev/skills/tdd/SKILL.md", SKILL.format(name="tdd"))
         self.assertProblem("profiles/gamedev/skills/tdd is not traced")
-        self.repo.sources_md(customized="`skills/tdd`, `profiles/gamedev/skills/tdd`")
-        self.repo.write("skills/tdd/SKILL.md", SKILL.format(name="tdd"))
+        self.repo.sources_md(customized="`skills/owner/tdd`, `profiles/gamedev/skills/tdd`")
+        self.repo.write("skills/owner/tdd/SKILL.md", SKILL.format(name="tdd"))
         self.assertEqual(self.repo.problems(), [])
+
+    def test_ungrouped_skill_fails(self) -> None:
+        self.repo.write("skills/loose/SKILL.md", SKILL.format(name="loose"))
+        self.assertProblem("skills/ is grouped by owner")
+
+    def test_duplicate_skill_name_across_groups_fails(self) -> None:
+        self.repo.write("skills/other/mine/SKILL.md", SKILL.format(name="mine"))
+        self.assertProblem("same skill name as skills/me/mine")
 
     def test_profile_include_must_exist(self) -> None:
         self.repo.write(
@@ -158,7 +166,7 @@ class CheckTests(unittest.TestCase):
         self.assertProblem("test_idea.py failed")
 
     def test_failing_skill_test_fails(self) -> None:
-        self.repo.write("skills/mine/scripts/test_mine.py", "raise SystemExit(1)\n")
+        self.repo.write("skills/me/mine/scripts/test_mine.py", "raise SystemExit(1)\n")
         self.assertProblem("test_mine.py failed")
 
 

@@ -7,7 +7,7 @@ My skills and guidance for AI coding agents (Claude Code and Codex), plus untouc
 ## Layout
 
 ```
-skills/            My own skills, and my customized versions of templates. Used in any project.
+skills/            Skills for any project, grouped by author: dstack/ (mine), mattpocock/, emil/, ...
 work-in-progress/  Unfinished skills, with their notes and research.
 profiles/          Skill sets tweaked for one kind of work, such as profiles/gamedev/.
 sources/           Untouched upstream skills, the templates I customize from. Never edited.
@@ -19,7 +19,7 @@ SOURCES.md         Where every skill comes from: upstream link, license, pinned 
 ## How the pieces fit
 
 1. **Templates.** `sources/<owner>/<skill>/` is a byte-for-byte copy of an upstream skill at one commit. `sources/sources.lock.json` records the hash of every file, and `check.py` fails if one changes.
-2. **Customizing.** To change a template, copy its folder into `skills/<name>/` (for every project) or `profiles/<profile>/skills/<name>/` (for one kind of work), edit the copy, and list the copy in the template's **Customized as** cell in [SOURCES.md](SOURCES.md).
+2. **Customizing.** To change a template, copy its folder into `skills/<group>/<name>/` (for every project) or `profiles/<profile>/skills/<name>/` (for one kind of work), edit the copy, and list the copy in the template's **Customized as** cell in [SOURCES.md](SOURCES.md).
 3. **Work in progress.** A skill being built lives in `work-in-progress/<project>/skills/<name>/`, next to the project's `notes/` and `research/`. It moves to `skills/` when it's finished. See [work-in-progress/README.md](work-in-progress/README.md).
 4. **Profiles.** A profile is a `profile.toml` (description and an `include` list of skills to use unchanged) plus a `skills/` folder with that profile's tweaked copies. When a profile has its own copy of a skill, that copy replaces the version in `skills/` or `sources/` with the same name. See [profiles/README.md](profiles/README.md).
 
@@ -27,7 +27,7 @@ SOURCES.md         Where every skill comes from: upstream link, license, pinned 
 
 | Skill | What it does |
 |---|---|
-| [`1password-cli`](skills/1password-cli/SKILL.md) | Uses the 1Password CLI (`op`) and keeps secret values out of the agent output. |
+| [`1password-cli`](skills/dstack/1password-cli/SKILL.md) | Uses the 1Password CLI (`op`) and keeps secret values out of the agent output. |
 
 In progress: the [`human-voice`](work-in-progress/human-voice/README.md) suite, five skills for prose that reads as its author, not as AI.
 
@@ -59,8 +59,8 @@ Link a skill folder into your user skills folder to make it available in every p
 
 ```bash
 mkdir -p ~/.claude/skills ~/.agents/skills
-ln -s "$PWD/skills/1password-cli" ~/.claude/skills/1password-cli    # Claude Code
-ln -s "$PWD/skills/1password-cli" ~/.agents/skills/1password-cli    # Codex
+ln -s "$PWD/skills/dstack/1password-cli" ~/.claude/skills/1password-cli    # Claude Code
+ln -s "$PWD/skills/dstack/1password-cli" ~/.agents/skills/1password-cli    # Codex
 ```
 
 On Windows, use PowerShell with Developer Mode on, or an elevated shell:

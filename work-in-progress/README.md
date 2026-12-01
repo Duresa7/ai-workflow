@@ -23,7 +23,7 @@ work-in-progress/<project>/
 
 ## Finishing a skill
 
-1. Move `work-in-progress/<project>/skills/<name>/` to `skills/<name>/` (or into a profile).
+1. Move `work-in-progress/<project>/skills/<name>/` to `skills/dstack/<name>/` (or into a profile).
 2. List it in SOURCES.md, under **Your own skills** or in its template's **Customized as** cell.
 3. Keep `notes/` and `research/` here, or delete the project folder once nothing in it is useful.
 

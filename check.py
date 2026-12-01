@@ -8,8 +8,10 @@ Rules:
 - Every file under sources/ (except local sources/<owner>/README.md summaries)
   matches the blob hash recorded in sources/sources.lock.json, and every
   recorded file exists.
-- Every skill folder in skills/, profiles/*/skills/, and
-  work-in-progress/*/skills/ has a SKILL.md whose `name:` matches the folder.
+- skills/ is grouped by owner: skills/<group>/<skill>/.
+- Every skill folder in skills/*/, profiles/*/skills/, and
+  work-in-progress/*/skills/ has a SKILL.md whose `name:` matches the folder,
+  and no two skill folders in skills/ share a name.
 - SOURCES.md has one row per skill template, with the commit from the lock
   file, and every skill in skills/ and profiles/ is traced in it. Work in
   progress doesn't need to be traced until it moves to skills/.
@@ -64,6 +66,30 @@ def skill_folders(parent: Path) -> list[Path]:
     return sorted(
         path for path in parent.iterdir() if path.is_dir() and not path.name.startswith(".")
     )
+
+
+def grouped_skill_folders(parent: Path) -> list[Path]:
+    """Skill folders under skills/, which is grouped as skills/<group>/<skill>/."""
+    return [skill for group in skill_folders(parent) for skill in skill_folders(group)]
+
+
+def check_skills_dir(root: Path) -> list[str]:
+    problems: list[str] = []
+    seen: dict[str, str] = {}
+    for group in skill_folders(root / "skills"):
+        if (group / "SKILL.md").is_file():
+            problems.append(
+                f"{group.relative_to(root).as_posix()}: skills/ is grouped by owner; "
+                "move this skill into skills/<group>/"
+            )
+            continue
+        for folder in skill_folders(group):
+            problems += check_skill_folder(folder, root)
+            relative = folder.relative_to(root).as_posix()
+            if folder.name in seen:
+                problems.append(f"{relative}: same skill name as {seen[folder.name]}")
+            seen.setdefault(folder.name, relative)
+    return problems
 
 
 def check_skill_folder(folder: Path, root: Path) -> list[str]:
@@ -165,7 +191,7 @@ def check_sources_md(root: Path, lock: dict) -> list[str]:
         problems.append(f"{SOURCES_MD}: no row for {missing}")
 
     traced = set(originals) | {t for row in templates for t in row.customized_as}
-    ours = [folder for folder in skill_folders(root / "skills")]
+    ours = grouped_skill_folders(root / "skills")
     for profile in skill_folders(root / "profiles"):
         ours += skill_folders(profile / "skills")
     for folder in ours:
@@ -250,8 +276,7 @@ def run(root: Path, upstream: bool) -> list[str]:
     lock_path = root / "sources" / "sources.lock.json"
     lock = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.is_file() else {"entries": {}}
     problems = check_sources(root, lock)
-    for folder in skill_folders(root / "skills"):
-        problems += check_skill_folder(folder, root)
+    problems += check_skills_dir(root)
     for project in skill_folders(root / "work-in-progress"):
         for folder in skill_folders(project / "skills"):
             problems += check_skill_folder(folder, root)

@@ -111,6 +111,10 @@ def add(repo: str, paths: list[str], ref: str, kind: str) -> None:
             raise SystemExit(f"sources/{name} already comes from {owned['repo']}")
         blobs = files_under(tree, path)
         target = SOURCES / name
+        if owned:  # re-adding refreshes: drop files the old pin recorded
+            for relative in owned["files"]:
+                old = target / relative if relative else target
+                old.unlink(missing_ok=True)
         recorded: dict[str, str] = {}
         for relative, entry in sorted(blobs.items()):
             if entry["mode"] == "120000":
