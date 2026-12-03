@@ -2,7 +2,7 @@
 
 These commands install each author's original skills from their own repo, not the copies in this folder. They come from each repo's README (checked 2026-12-01). The `skills` CLI (`npx skills`) also works for repos whose README doesn't mention it, because it accepts any public GitHub repo.
 
-`dstack/` holds my own skills, which have no upstream repo. To use one, symlink its folder into your agent's skills folder (see the root [README](../README.md#install-a-skill)).
+`dstack/` and `jobstack/` hold my own skills, which have no upstream repo. To use one, symlink its folder into your agent's skills folder (see the root [README](../README.md#install-a-skill)).
 
 Every `npx skills add` command below takes `--skill <name>` to install a single skill, `-a <agent>` to choose the agent, and `--global` to install for every project.
 

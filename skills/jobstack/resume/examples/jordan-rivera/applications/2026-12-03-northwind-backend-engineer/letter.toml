@@ -1,0 +1,37 @@
+# Cover letter for Northwind. Paragraphs cite inventory facts or the [[sources]] below.
+
+[meta]
+kind = "letter"
+company = "Northwind Logistics"
+role = "Backend Engineer"
+locale = "en-US"
+paper = "letter"
+font = "Arial"
+font_size = 10.5
+inventory = "../../inventory.toml"
+
+[contact]
+name = "Jordan Rivera"
+items = ["Boston, MA", "(617) 555-0142", "jordan.rivera@example.com", "linkedin.com/in/jordan-rivera-example"]
+
+[letter]
+date = "December 3, 2026"
+salutation = "Dear Northwind Pricing Platform Team,"
+closing = "Sincerely,"
+paragraphs = [
+  { text = "I'm applying for the Backend Engineer role on the Pricing Platform team at Northwind Logistics. Your posting says you are rebuilding the instant-quote engine so carrier prices come back in under a second. That is the problem I have worked on for most of the last three years at Harbor Freight Analytics, and I would like to keep working on it with a team that prices for 4,000 carriers.", facts = ["northwind-quote-engine", "why-northwind"] },
+  { text = "At Harbor I cut the p95 latency of our freight-quote API from 1.8 seconds to 350 ms. Most of the time went to repeated lookups of carrier rate tables, so I cached them in Redis and batched the Postgres reads that were left. The harder question was how stale a cached rate could be before a quote went wrong, and I settled that with our carrier-relations team before the cache shipped rather than guessing in code.", facts = ["harbor-quotes-latency", "harbor-cache-staleness"] },
+  { text = "You also ask for on-call experience. I'm one of six engineers on our rotation, and I wrote runbooks for our 12 most frequent alerts and deleted the noisy ones; after-hours pages fell by about 40% the next quarter. I haven't used Kafka. The closest work I've done is moving our invoice generation from a nightly cron job to an event-driven Go service, which ended our disputes over late invoices.", facts = ["harbor-oncall-runbooks", "harbor-pages-drop", "harbor-billing-migration"] },
+  { text = "I'd welcome a conversation about the quote engine and what you'd want from this role in its first few months. Thank you for reading.", facts = ["why-northwind"] },
+]
+
+[[sources]]
+id = "northwind-quote-engine"
+kind = "research"
+text = "Posting: the Pricing Platform team is rebuilding the instant-quote engine so carrier prices come back in under a second; Northwind connects shippers with 4,000 regional carriers"
+url = "posting.md"
+
+[[sources]]
+id = "why-northwind"
+kind = "user"
+text = "User, 2026-12-03: I've spent about three years on freight quoting and want to keep doing it somewhere that prices at larger scale; I'd want to talk about the quote engine first."

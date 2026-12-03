@@ -1,0 +1,83 @@
+# Resume tailored to Northwind's Backend Engineer posting. Every bullet cites inventory facts.
+
+[meta]
+kind = "resume"
+page_limit = 1
+paper = "letter"
+locale = "en-US"
+font = "Arial"
+font_size = 10.5
+margins_in = 0.75
+inventory = "../../inventory.toml"
+
+[contact]
+name = "Jordan Rivera"
+items = [
+  "Boston, MA",
+  "(617) 555-0142",
+  "jordan.rivera@example.com",
+  "linkedin.com/in/jordan-rivera-example",
+  "github.com/jrivera-example",
+]
+
+[[sections]]
+heading = "Summary"
+text = "Backend engineer who builds Go and Python services for freight logistics and healthcare, most recently a faster freight-quote API and an event-driven billing service."
+facts = ["harbor-quotes-latency", "harbor-billing-migration", "lumen-scheduling-api"]
+
+[[sections]]
+heading = "Experience"
+
+[[sections.entries]]
+ref = "harbor"
+org = "Harbor Freight Analytics"
+location = "Boston, MA"
+title = "Software Engineer II"
+dates = "Mar 2023 – Present"
+bullets = [
+  { text = "Cut p95 latency of the freight-quote API from 1.8 s to 350 ms by caching carrier rate tables in Redis and batching Postgres reads", facts = ["harbor-quotes-latency"] },
+  { text = "Agreed staleness limits for cached carrier rates with the carrier-relations team before the cache shipped", facts = ["harbor-cache-staleness"] },
+  { text = "Moved invoice generation off a nightly cron job onto an event-driven Go service on a three-person team; late-invoice billing disputes stopped", facts = ["harbor-billing-migration"] },
+  { text = "Wrote runbooks for the 12 most frequent pager alerts and deleted the noisy ones; after-hours pages fell about 40% the next quarter", facts = ["harbor-oncall-runbooks", "harbor-pages-drop"] },
+  { text = "Mentored 2 summer interns; one returned full-time", facts = ["harbor-mentoring"] },
+]
+
+[[sections.entries]]
+ref = "lumen"
+org = "Lumen Health"
+location = "Cambridge, MA"
+title = "Junior Software Engineer"
+dates = "Jul 2021 – Feb 2023"
+bullets = [
+  { text = "Built the Django REST endpoints clinics use to reschedule patient appointments, live at 14 clinics", facts = ["lumen-scheduling-api"] },
+  { text = "Took the integration test suite from 40 minutes to 9 by running it in parallel on GitHub Actions and removing shared database state", facts = ["lumen-test-suite"] },
+  { text = "Removed patient names from application logs after an internal audit, and added a lint rule that blocks new ones", facts = ["lumen-log-redaction"] },
+]
+
+[[sections]]
+heading = "Projects"
+
+[[sections.entries]]
+ref = "tidewatch"
+title = "Tidewatch"
+dates = "May 2024 – Present"
+bullets = [
+  { text = "Open-source Go bot that pulls NOAA buoy data and texts tide and swell alerts to about 300 users", facts = ["tidewatch-bot"] },
+]
+
+[[sections]]
+heading = "Education"
+
+[[sections.entries]]
+ref = "umass"
+org = "University of Massachusetts Amherst"
+location = "Amherst, MA"
+title = "B.S. in Computer Science"
+dates = "May 2021"
+
+[[sections]]
+heading = "Skills"
+lines = [
+  "Languages: Go, Python, SQL",
+  "Systems: PostgreSQL, Redis, Django, GitHub Actions, PagerDuty",
+]

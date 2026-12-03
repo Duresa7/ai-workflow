@@ -1,10 +1,11 @@
 # Skills
 
-72 skills organized by category. To install the originals from each author's repo, see [INSTALL.md](./INSTALL.md). On disk they're grouped by author:
+74 skills organized by category. To install the originals from each author's repo, see [INSTALL.md](./INSTALL.md). On disk they're grouped by author:
 
 | Folder | Author |
 |---|---|
 | [`dstack/`](./dstack) | My own skills |
+| [`jobstack/`](./jobstack) | My own job-application skills: `resume` and `cover-letter` |
 | [`mattpocock/`](./mattpocock) | Matt Pocock |
 | [`emil/`](./emil) | Emil Kowalski |
 | [`tstack/`](./tstack) | Theo (t3dotgg) |
@@ -17,6 +18,7 @@
 - [Planning & Engineering](#planning--engineering) (19)
 - [Code Review & PRs](#code-review--prs) (10)
 - [Writing](#writing) (6)
+- [Job Applications](#job-applications) (2)
 - [Workflow & Tooling](#workflow--tooling) (17)
 
 ---
@@ -87,6 +89,11 @@
 - **[writing-fragments](./mattpocock/writing-fragments/SKILL.md)** — Writing, explore: mine raw fragments with no structure yet.
 - **[writing-beats](./mattpocock/writing-beats/SKILL.md)** — Writing, exploit: assemble raw material into a journey of beats, grounding each term before a beat leans on it.
 - **[writing-shape](./mattpocock/writing-shape/SKILL.md)** — Writing, exploit: shape raw material into an article, paragraph by paragraph.
+
+## Job Applications
+
+- **[resume](./jobstack/resume/SKILL.md)** — Create, check, or tailor a resume or CV from a fact inventory you own. A standard-library script renders a single-column DOCX and PDF and checks parsing, every claim against your facts, wording that reads as AI, and coverage of a posting's requirements. *(Model-invoked)*
+- **[cover-letter](./jobstack/cover-letter/SKILL.md)** — Write a cover letter from your inventory, the posting, and your own reasons for applying, then render and check it with the resume script. *(Model-invoked)*
 
 ## Workflow & Tooling
 

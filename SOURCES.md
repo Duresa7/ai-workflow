@@ -121,6 +121,8 @@ Skills written for this repository, not adapted from a template. Unfinished skil
 |---|---|
 | [`skills/dstack/1password-cli`](skills/dstack/1password-cli/SKILL.md) | Original, moved from tools-and-scripts |
 | [`skills/dstack/swarm`](skills/dstack/swarm/SKILL.md) | Original |
+| [`skills/jobstack/cover-letter`](skills/jobstack/cover-letter/SKILL.md) | Original, built in work-in-progress/jobstack |
+| [`skills/jobstack/resume`](skills/jobstack/resume/SKILL.md) | Original, built in work-in-progress/jobstack |
 
 ## License files and extras
 

@@ -1,0 +1,56 @@
+# Requirement map: each line of the posting's qualifications, mapped to inventory facts.
+company = "Northwind Logistics"
+role = "Backend Engineer, Pricing Platform"
+posting = "posting.md"
+knockouts = ["US work authorization (yes: US citizen)", "Hybrid in Seattle or Boston (user is in Boston)"]
+
+[[requirements]]
+text = "3+ years building backend services in production"
+kind = "must"
+terms = ["backend"]
+status = "supported"
+facts = ["harbor-billing-migration", "lumen-scheduling-api"]
+
+[[requirements]]
+text = "Go, or another statically typed language"
+kind = "must"
+terms = ["Go", "Golang"]
+status = "supported"
+facts = ["harbor-billing-migration", "tidewatch-bot"]
+
+[[requirements]]
+text = "Strong PostgreSQL skills, including query tuning"
+kind = "must"
+terms = ["PostgreSQL", "Postgres"]
+status = "supported"
+facts = ["harbor-quotes-latency"]
+
+[[requirements]]
+text = "On-call experience"
+kind = "must"
+terms = ["on-call", "pager"]
+status = "supported"
+facts = ["harbor-oncall-runbooks"]
+
+[[requirements]]
+text = "Event-driven architecture (Kafka or similar)"
+kind = "nice"
+terms = ["event-driven", "Kafka"]
+status = "adjacent"
+facts = ["harbor-billing-migration"]
+note = "Event-driven Go service, not Kafka. User has not used Kafka; say so in the letter, not on the resume."
+
+[[requirements]]
+text = "Kubernetes in production"
+kind = "nice"
+terms = ["Kubernetes", "k8s"]
+status = "gap"
+facts = []
+note = "On the never-claim list."
+
+[[requirements]]
+text = "Logistics or freight domain experience"
+kind = "nice"
+terms = ["freight", "logistics"]
+status = "supported"
+facts = ["harbor-quotes-latency"]

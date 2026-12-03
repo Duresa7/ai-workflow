@@ -1,0 +1,155 @@
+# Fact inventory for Jordan Rivera, a synthetic example person.
+# Facts are in neutral wording with numbers as they will print. Resumes and
+# letters cite these ids; resume_tool.py check fails anything it can't trace.
+
+[profile]
+name = "Jordan Rivera"
+email = "jordan.rivera@example.com"
+phone = "(617) 555-0142"
+location = "Boston, MA"
+links = ["linkedin.com/in/jordan-rivera-example", "github.com/jrivera-example"]
+work_authorization = "US citizen"
+target_roles = ["Backend Engineer", "Platform Engineer"]
+
+[rules]
+never_claim = ["Kubernetes", "people management"]
+notes = "On the pager rotation but never incident commander. Did not design the original billing system."
+
+[[entries]]
+id = "harbor"
+kind = "job"
+org = "Harbor Freight Analytics"
+title = "Software Engineer II"
+title_aliases = ["Software Engineer"]
+location = "Boston, MA"
+start = "2023-03"
+end = "present"
+
+[[entries.facts]]
+id = "harbor-quotes-latency"
+text = "Cut p95 latency of the freight-quote API from 1.8 s to 350 ms by caching carrier rate tables in Redis and batching Postgres reads"
+status = "confirmed"
+source = "user, 2026-12-03; Grafana dashboard"
+
+[[entries.facts]]
+id = "harbor-cache-staleness"
+text = "Agreed how stale a cached carrier rate could be with the carrier-relations team before shipping the cache"
+status = "confirmed"
+source = "user, 2026-12-03"
+
+[[entries.facts]]
+id = "harbor-billing-migration"
+text = "Moved invoice generation off a nightly cron job onto an event-driven Go service; team of 3 engineers; 5 months; billing disputes about late invoices stopped"
+status = "confirmed"
+source = "user, 2026-12-03"
+
+[[entries.facts]]
+id = "harbor-oncall-runbooks"
+text = "Wrote runbooks for the 12 most frequent pager alerts and deleted noisy alerts; on-call rotation of 6 engineers"
+status = "confirmed"
+source = "user, 2026-12-03"
+
+[[entries.facts]]
+id = "harbor-pages-drop"
+text = "After-hours pages fell by about 40% in the quarter after the runbooks and alert cleanup"
+status = "approximate"
+source = "user estimate from PagerDuty history, 2026-12-03"
+
+[[entries.facts]]
+id = "harbor-mentoring"
+text = "Mentored 2 summer interns in 2024; one returned full-time"
+status = "confirmed"
+source = "user, 2026-12-03"
+
+[[entries]]
+id = "lumen"
+kind = "job"
+org = "Lumen Health"
+title = "Junior Software Engineer"
+location = "Cambridge, MA"
+start = "2021-07"
+end = "2023-02"
+
+[[entries.facts]]
+id = "lumen-scheduling-api"
+text = "Built the Django REST endpoints clinics use to reschedule patient appointments; live at 14 clinics"
+status = "confirmed"
+source = "user, 2026-12-03"
+
+[[entries.facts]]
+id = "lumen-test-suite"
+text = "Took the integration test suite from 40 minutes to 9 minutes by running it in parallel on GitHub Actions and removing shared database state"
+status = "confirmed"
+source = "user, 2026-12-03"
+
+[[entries.facts]]
+id = "lumen-log-redaction"
+text = "Removed patient names from application logs after an internal audit flagged them; added a lint rule that blocks new ones"
+status = "confirmed"
+source = "user, 2026-12-03"
+
+[[entries]]
+id = "umass"
+kind = "education"
+org = "University of Massachusetts Amherst"
+title = "B.S. in Computer Science"
+location = "Amherst, MA"
+start = "2017-09"
+end = "2021-05"
+
+[[entries.facts]]
+id = "umass-gpa"
+text = "GPA 3.6"
+status = "confirmed"
+source = "transcript"
+
+[[entries]]
+id = "tidewatch"
+kind = "project"
+title = "Tidewatch"
+start = "2024-05"
+end = "present"
+
+[[entries.facts]]
+id = "tidewatch-bot"
+text = "Open-source Go bot that pulls NOAA buoy data and texts tide and swell alerts; about 300 users"
+status = "approximate"
+source = "user, 2026-12-03; subscriber count from memory"
+
+[[skills]]
+name = "Go"
+aliases = ["Golang"]
+evidence = ["harbor-billing-migration", "tidewatch-bot"]
+
+[[skills]]
+name = "Python"
+evidence = ["lumen-scheduling-api"]
+
+[[skills]]
+name = "Django"
+evidence = ["lumen-scheduling-api"]
+
+[[skills]]
+name = "SQL"
+evidence = ["harbor-quotes-latency"]
+
+[[skills]]
+name = "PostgreSQL"
+aliases = ["Postgres"]
+evidence = ["harbor-quotes-latency"]
+
+[[skills]]
+name = "Redis"
+evidence = ["harbor-quotes-latency"]
+
+[[skills]]
+name = "GitHub Actions"
+evidence = ["lumen-test-suite"]
+
+[[skills]]
+name = "PagerDuty"
+evidence = ["harbor-oncall-runbooks"]
+
+[[skills]]
+name = "Docker"
+evidence = []

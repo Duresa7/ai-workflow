@@ -28,6 +28,8 @@ SOURCES.md         Where every skill comes from: upstream link, license, pinned 
 | Skill | What it does |
 |---|---|
 | [`1password-cli`](skills/dstack/1password-cli/SKILL.md) | Uses the 1Password CLI (`op`) and keeps secret values out of the agent output. |
+| [`resume`](skills/jobstack/resume/SKILL.md) | Creates, checks, or tailors a resume from a fact inventory you own, with a script that checks parsing and every claim. |
+| [`cover-letter`](skills/jobstack/cover-letter/SKILL.md) | Writes a cover letter from your inventory, the posting, and your own reasons for applying. |
 
 In progress: the [`human-voice`](work-in-progress/human-voice/README.md) suite, five skills for prose that reads as its author, not as AI.
 
