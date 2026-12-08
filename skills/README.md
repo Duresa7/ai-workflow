@@ -1,6 +1,6 @@
 # Skills
 
-74 skills organized by category. To install the originals from each author's repo, see [INSTALL.md](./INSTALL.md). On disk they're grouped by author:
+90 skills organized by category. To install the originals from each author's repo, see [INSTALL.md](./INSTALL.md). On disk they're grouped by author:
 
 | Folder | Author |
 |---|---|
@@ -9,17 +9,19 @@
 | [`mattpocock/`](./mattpocock) | Matt Pocock |
 | [`emil/`](./emil) | Emil Kowalski |
 | [`tstack/`](./tstack) | Theo (t3dotgg) |
+| [`pstack/`](./pstack) | Lauren Tan (poteto), from [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) |
 | [`vercel-labs/`](./vercel-labs) | Vercel Labs |
 | [`no-ai-slop-writing/`](./no-ai-slop-writing) | Writing cleanup: `no-ai-slop` (Peter Yang) and `avoid-ai-writing` (Conor Bronsdon) |
 | [`anthropics/`](./anthropics) | Anthropic (frontend-design) |
 
 
 - [Design & Animation](#design--animation) (20)
-- [Planning & Engineering](#planning--engineering) (19)
-- [Code Review & PRs](#code-review--prs) (10)
-- [Writing](#writing) (6)
+- [Planning & Engineering](#planning--engineering) (27)
+- [Code Review & PRs](#code-review--prs) (11)
+- [Verification](#verification) (4)
+- [Writing](#writing) (7)
 - [Job Applications](#job-applications) (2)
-- [Workflow & Tooling](#workflow--tooling) (17)
+- [Workflow & Tooling](#workflow--tooling) (19)
 
 ---
 
@@ -67,6 +69,14 @@
 - **[diagnosing-bugs](./mattpocock/diagnosing-bugs/SKILL.md)** — Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test. *(Model-invoked)*
 - **[write-swift](./emil/write-swift/SKILL.md)** — Write modern Swift well: modeling with value types, Swift 6 data-race safety and approachable concurrency (`@concurrent`, main-actor-by-default, actors, task groups), protocols and generics (`some` vs `any`), API design, performance and ARC, Swift Testing, and macros.
 - **[migrate-to-shoehorn](./mattpocock/migrate-to-shoehorn/SKILL.md)** — Migrate test files from `as` type assertions to `@total-typescript/shoehorn`.
+- **[architect](./pstack/architect/SKILL.md)** — Before writing code, sketch two shapes for a change (types, signatures, module boundaries) and pick the one where each piece of state has one owner and callers need to know least. *(Model-invoked)*
+- **[why](./pstack/why/SKILL.md)** — Answer "why is it built this way" from the commits and PR discussions behind it, citing the authors and marking guesses as guesses. *(Model-invoked)*
+- **[how](./pstack/how/SKILL.md)** — Answer "how does X work" with one read-only subagent that explores the code and writes an explanation a senior engineer new to the area could work from. *(Model-invoked)*
+- **[typescript-best-practices](./pstack/typescript-best-practices/SKILL.md)** — TypeScript rules: discriminated unions, branded IDs, no `as` casts, `satisfies`, exhaustive switches, and parsing outside data at the boundary. Loads for `.ts` and `.tsx` files. Uses `principle-type-system-discipline` and `principle-boundary-discipline`. *(Model-invoked)*
+- **[principle-type-system-discipline](./pstack/principle-type-system-discipline/SKILL.md)** — Make the compiler reject impossible states, mixed-up primitives, and unhandled variants. *(Model-invoked)*
+- **[principle-boundary-discipline](./pstack/principle-boundary-discipline/SKILL.md)** — Validate where data enters (CLI, config, network, APIs), trust types inside, and keep business logic in pure functions. *(Model-invoked)*
+- **[principle-fix-root-causes](./pstack/principle-fix-root-causes/SKILL.md)** — Fix the first place the system went wrong, not the place the symptom showed up. *(Model-invoked)*
+- **[principle-redesign-from-first-principles](./pstack/principle-redesign-from-first-principles/SKILL.md)** — Fold a new requirement in as if it had been there from the start, instead of bolting it on. *(Model-invoked)*
 
 ## Code Review & PRs
 
@@ -80,11 +90,20 @@
 - **[takeover](./tstack/takeover/SKILL.md)** *(say: "take over")* — Finishes someone else's PR, branch, or agent thread, and keeps their credit. Uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
 - **[full-send](./tstack/full-send/SKILL.md)** *(say: "full send")* — Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. Uses `sol-loop`, `file-pr`, and `babysit-pr`.
 - **[full-stop](./tstack/full-stop/SKILL.md)** *(say: "full stop")* — Same as `full-send`, but stops when the PR is ready for you to merge.
+- **[no-comments](./pstack/no-comments/SKILL.md)** — Runs the Comment Sicko agent on a diff to strip narration, commented-out code, and workaround excuses, then fixes the code those comments were excusing. Uses `why`, `architect`, `principle-fix-root-causes`, and `principle-redesign-from-first-principles`. *(User-invoked)*
+
+## Verification
+
+- **[create-verification-skill](./pstack/create-verification-skill/SKILL.md)** — Generate a project skill that launches your app and drives it like a user (browser, CLI, or API) to prove features work, with a feature map of one file per feature. *(User-invoked)*
+- **[maintain-verification-skill](./pstack/maintain-verification-skill/SKILL.md)** — Check that feature map against the current app: one source reader per feature, one live pass that drives every feature, and at most one PR of proven fixes. *(User-invoked)*
+- **[create-formal-verification-skill](./pstack/create-formal-verification-skill/SKILL.md)** — Formally verify the riskiest promise in the code (races, retries, state machines, parsers) with a model checker or prover, and leave a project skill that reruns the check. *(User-invoked)*
+- **[maintain-formal-verification-skill](./pstack/maintain-formal-verification-skill/SKILL.md)** — After code changes, bring the formal model back in line with the code, rerun it, and say whether each failure is a stale model or a real bug. *(User-invoked)*
 
 ## Writing
 
 - **[avoid-ai-writing](./no-ai-slop-writing/avoid-ai-writing/SKILL.md)** — Audit and rewrite English prose to remove AI writing patterns ("AI-isms"). Supports **Rewrite** (default, up to two passes via `--iterate 1|2`), **Detect** (flag only, grouped by `P0`/`P1`/`P2`), and **Edit** (targeted in-place edits), plus optional voice profiles (`casual` / `professional` / `technical` / `warm` / `blunt`).
 - **[no-ai-slop](./no-ai-slop-writing/no-ai-slop/SKILL.md)** — Remove 20+ patterns of AI slop (binary contrasts, throat-clearing openers, faux-insight setups, dramatic fragments, importance puffery, etc.) without flattening your personal voice. Use `/no-ai-slop (your writing)` to edit, `/no-ai-slop is this slop? (your writing)` to detect, or ask it to draft satire slop.
+- **[unslop](./pstack/unslop/SKILL.md)** — pstack's numbered rules for plain technical prose. `teach-code` writes through it. *(Model-invoked)*
 - **[writing-for-agents](./mattpocock/writing-for-agents/SKILL.md)** — Writing documents for agents: skills, `AGENTS.md`/`CLAUDE.md`, and any doc an agent reaches by a pointer. *(Model-invoked)*
 - **[writing-fragments](./mattpocock/writing-fragments/SKILL.md)** — Writing, explore: mine raw fragments with no structure yet.
 - **[writing-beats](./mattpocock/writing-beats/SKILL.md)** — Writing, exploit: assemble raw material into a journey of beats, grounding each term before a beat leans on it.
@@ -98,6 +117,7 @@
 ## Workflow & Tooling
 
 - **[swarm](./dstack/swarm/SKILL.md)** *(say: "swarm")* — Build a big batch of tickets in one parallel push: an orchestrator, cluster leads and cheap workers in isolated worktrees, one full check at the end, and an optional review loop with a churn guard.
+- **[fan-out](./pstack/fan-out/SKILL.md)** — pstack's `swarm`, renamed: send N workers in parallel over slices of a job or as a race, then return one report with a result table and gaps. Runs workers on other providers through `delegate_task` in T3 Code. *(User-invoked)*
 - **[ask-matt](./mattpocock/ask-matt/SKILL.md)** — Ask which engineering/productivity skill or flow fits your situation. A router over the user-invoked skills. *(User-invoked)*
 - **[find-skills](./vercel-labs/find-skills/SKILL.md)** — Helps discover and install agent skills from [skills.sh](https://skills.sh) using the `npx skills` CLI (`find`, `add`, `update`) when looking for tools, templates, or workflows to extend agent capabilities.
 - **[handoff](./mattpocock/handoff/SKILL.md)** — Compact the current conversation into a handoff document so another agent can continue the work. *(User-invoked)*
@@ -105,6 +125,7 @@
 - **[retro](./mattpocock/retro/SKILL.md)** — Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first. *(User-invoked)*
 - **[research](./mattpocock/research/SKILL.md)** — Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file in the repo, run as a background agent. *(Model-invoked)*
 - **[teach](./mattpocock/teach/SKILL.md)** — Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful teaching workspace. *(User-invoked)*
+- **[teach-code](./pstack/teach-code/SKILL.md)** — pstack's `teach`, renamed: runs `how` and `why`, then explains a change or subsystem in plain words, building the picture one diagram at a time. *(User-invoked)*
 - **[wait-what](./mattpocock/wait-what/SKILL.md)** — Fire this the moment a message doesn't land. The agent re-pitches it with the context you're missing, in plain English, using your `GLOSSARY.md` vocabulary. *(User-invoked)*
 - **[1password-cli](./dstack/1password-cli/SKILL.md)** — Drive the 1Password CLI (`op`) without putting secret values into output: read, use, create, rotate, and share secrets via `op://` references, and manage items, documents, vaults, users, groups, service accounts, Connect servers, and SSH keys.
 - **[agent-desktop](./vercel-labs/agent-desktop/SKILL.md)** — Computer use for AI agents: see and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree without screenshots or pixel matching (`snapshot` → act on `@ref` → observe again to verify; headless by default, `--headed` for physical input, `--stdin` for piped text).

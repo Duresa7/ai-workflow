@@ -46,6 +46,25 @@ cp -R tstack/skills/* ~/.codex/skills/    # Codex
 
 The `skills` CLI should also work: `npx skills add t3dotgg/tstack`. Some of these skills call others: `full-send` uses `sol-loop`, `file-pr` and `babysit-pr`, and `takeover` uses `modernize`, `file-pr`, `babysit-pr` and `leaving-pr-comments`. Install those along with them.
 
+## pstack/ — [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack)
+
+Upstream installs all of pstack (about 60 skills and two agents), not only the 16 customized here.
+
+Cursor:
+
+```
+/add-plugin pstack
+```
+
+Claude Code:
+
+```
+/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+```
+
+Two community ports also install all of it: [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) for Claude Code, Codex, and other agents, and [chhoumann/t3-pstack](https://github.com/chhoumann/t3-pstack), which works only inside T3 Code. To use only the copies here, symlink each `skills/pstack/` folder (see the root [README](../README.md#install-a-skill)). `no-comments` carries its agent as `comment-sicko.md`, so there is no separate agent to install.
+
 ## no-ai-slop-writing/
 
 ### no-ai-slop — [petergyang/no-ai-slop](https://github.com/petergyang/no-ai-slop)
