@@ -31,5 +31,6 @@ work-in-progress/<project>/
 
 | Project | Skills | Status |
 |---|---|---|
+| [`bulk`](bulk/README.md) | `bulk` | Drafted; next, use it on one real wave. `notes/swarm-rework.md` holds the planned rework of `swarm`. |
 | [`human-voice`](human-voice/README.md) | `human-voice`, `voice-profile`, `voice-write`, `voice-audit`, `voice-validate` | Three shared reference files are still unwritten. |
 | [`jobstack`](jobstack/README.md) | `resume`, `cover-letter` | Skills moved to `skills/jobstack/`; research and notes stay here. |
