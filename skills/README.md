@@ -1,6 +1,6 @@
 # Skills
 
-90 skills organized by category. To install the originals from each author's repo, see [INSTALL.md](./INSTALL.md). On disk they're grouped by author:
+94 skills organized by category. To install the originals from each author's repo, see [INSTALL.md](./INSTALL.md). On disk they're grouped by author:
 
 | Folder | Author |
 |---|---|
@@ -16,8 +16,8 @@
 
 
 - [Design & Animation](#design--animation) (20)
-- [Planning & Engineering](#planning--engineering) (27)
-- [Code Review & PRs](#code-review--prs) (11)
+- [Planning & Engineering](#planning--engineering) (29)
+- [Code Review & PRs](#code-review--prs) (13)
 - [Verification](#verification) (4)
 - [Writing](#writing) (7)
 - [Job Applications](#job-applications) (2)
@@ -68,6 +68,8 @@
 - **[implement-spec](./mattpocock/implement-spec/SKILL.md)** — Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`. *(User-invoked)*
 - **[diagnosing-bugs](./mattpocock/diagnosing-bugs/SKILL.md)** — Disciplined diagnosis loop for hard bugs and performance regressions: build a feedback loop that goes red on this bug → minimise → hypothesise → instrument → fix → regression-test. *(Model-invoked)*
 - **[write-swift](./emil/write-swift/SKILL.md)** — Write modern Swift well: modeling with value types, Swift 6 data-race safety and approachable concurrency (`@concurrent`, main-actor-by-default, actors, task groups), protocols and generics (`some` vs `any`), API design, performance and ARC, Swift Testing, and macros.
+- **[perfect-docs](./mattpocock/perfect-docs/SKILL.md)** — The target state for a library's docs site (quick starts, Learn, Guides, Reference), with one home per fact, examples checked against the source, and every export covered. For writing, restructuring, or auditing docs. *(Model-invoked)*
+- **[software-factory](./mattpocock/software-factory/SKILL.md)** — Shared language for designing a software factory: the tasks it runs and the services it plugs into. *(User-invoked)*
 - **[migrate-to-shoehorn](./mattpocock/migrate-to-shoehorn/SKILL.md)** — Migrate test files from `as` type assertions to `@total-typescript/shoehorn`.
 - **[architect](./pstack/architect/SKILL.md)** — Before writing code, sketch two shapes for a change (types, signatures, module boundaries) and pick the one where each piece of state has one owner and callers need to know least. *(Model-invoked)*
 - **[why](./pstack/why/SKILL.md)** — Answer "why is it built this way" from the commits and PR discussions behind it, citing the authors and marking guesses as guesses. *(Model-invoked)*
@@ -83,12 +85,14 @@
 - **[code-review](./mattpocock/code-review/SKILL.md)** — Two-axis review of the diff since a fixed point: **Standards** (coding standards + Fowler smell baseline) and **Spec** (faithful implementation of the originating issue/spec), run as parallel subagents so neither pollutes the other. *(Model-invoked)*
 - **[council](./tstack/council/SKILL.md)** *(say: "council")* — Gets review from three models from different providers, and loops until they agree.
 - **[sol-loop](./tstack/sol-loop/SKILL.md)** *(say: "sol loop")* — Reviews a change with GPT Sol in a loop until both agents agree.
+- **[pr](./mattpocock/pr/SKILL.md)** — The shape a PR body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius). *(Model-invoked)*
 - **[file-pr](./tstack/file-pr/SKILL.md)** *(say: "file a PR")* — Files a short PR that leads with the problem, not an inventory of changes. Uses `leaving-pr-comments`.
 - **[babysit-pr](./tstack/babysit-pr/SKILL.md)** *(say: "babysit")* — Watches a PR through CI and review bots, and fixes the real findings. Uses `leaving-pr-comments`; requires `gh` and `python3`.
 - **[leaving-pr-comments](./tstack/leaving-pr-comments/SKILL.md)** *(automatic)* — Formats comments that an agent posts on your behalf.
 - **[modernize](./tstack/modernize/SKILL.md)** *(say: "modernize")* — Rebases an old PR and decides if it should still exist. Uses `leaving-pr-comments`.
+- **[catch-up](./tstack/catch-up/SKILL.md)** *(say: "catch up")* — Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. Uses `leaving-pr-comments`.
 - **[takeover](./tstack/takeover/SKILL.md)** *(say: "take over")* — Finishes someone else's PR, branch, or agent thread, and keeps their credit. Uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
-- **[full-send](./tstack/full-send/SKILL.md)** *(say: "full send")* — Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. Uses `sol-loop`, `file-pr`, and `babysit-pr`.
+- **[full-send](./tstack/full-send/SKILL.md)** *(say: "full send")* — Takes a change to a merged PR with nobody watching: proves it, reviews it, files it, babysits it, merges it. Uses `babysit-pr`.
 - **[full-stop](./tstack/full-stop/SKILL.md)** *(say: "full stop")* — Same as `full-send`, but stops when the PR is ready for you to merge.
 - **[no-comments](./pstack/no-comments/SKILL.md)** — Runs the Comment Sicko agent on a diff to strip narration, commented-out code, and workaround excuses, then fixes the code those comments were excusing. Uses `why`, `architect`, `principle-fix-root-causes`, and `principle-redesign-from-first-principles`. *(User-invoked)*
 
@@ -120,6 +124,7 @@
 - **[fan-out](./pstack/fan-out/SKILL.md)** — pstack's `swarm`, renamed: send N workers in parallel over slices of a job or as a race, then return one report with a result table and gaps. Runs workers on other providers through `delegate_task` in T3 Code. *(User-invoked)*
 - **[ask-matt](./mattpocock/ask-matt/SKILL.md)** — Ask which engineering/productivity skill or flow fits your situation. A router over the user-invoked skills. *(User-invoked)*
 - **[find-skills](./vercel-labs/find-skills/SKILL.md)** — Helps discover and install agent skills from [skills.sh](https://skills.sh) using the `npx skills` CLI (`find`, `add`, `update`) when looking for tools, templates, or workflows to extend agent capabilities.
+- **[ea](./mattpocock/ea/SKILL.md)** — An executive assistant you hand anything to. It remembers what it learns, so you never manage its context. *(User-invoked)*
 - **[handoff](./mattpocock/handoff/SKILL.md)** — Compact the current conversation into a handoff document so another agent can continue the work. *(User-invoked)*
 - **[claude-handoff](./mattpocock/claude-handoff/SKILL.md)** — Hand the current conversation off to a fresh background agent that picks up the work immediately.
 - **[retro](./mattpocock/retro/SKILL.md)** — Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first. *(User-invoked)*
@@ -130,7 +135,6 @@
 - **[1password-cli](./dstack/1password-cli/SKILL.md)** — Drive the 1Password CLI (`op`) without putting secret values into output: read, use, create, rotate, and share secrets via `op://` references, and manage items, documents, vaults, users, groups, service accounts, Connect servers, and SSH keys.
 - **[agent-desktop](./vercel-labs/agent-desktop/SKILL.md)** — Computer use for AI agents: see and operate desktop apps on macOS, Windows, and Linux through the OS accessibility tree without screenshots or pixel matching (`snapshot` → act on `@ref` → observe again to verify; headless by default, `--headed` for physical input, `--stdin` for piped text).
 - **[setup-matt-pocock-skills](./mattpocock/setup-matt-pocock-skills/SKILL.md)** — Configure a repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills. *(User-invoked)*
-- **[setup-pre-commit](./mattpocock/setup-pre-commit/SKILL.md)** — Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.
 - **[setup-ts-deep-modules](./mattpocock/setup-ts-deep-modules/SKILL.md)** — Wire `dependency-cruiser` into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. *(User-invoked)*
 - **[git-guardrails-claude-code](./mattpocock/git-guardrails-claude-code/SKILL.md)** — Set up Claude Code hooks to block dangerous git commands (`push`, `reset --hard`, `clean`, `branch -D`, etc.) before they execute.
 - **[wizard](./mattpocock/wizard/SKILL.md)** — Generate an interactive bash wizard that walks a human through steps only they can perform: provisioning infrastructure, setting up credentials or CI secrets, walking a third-party dashboard, or running a one-off migration or cutover. *(Model-invoked)*

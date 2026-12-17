@@ -12,14 +12,14 @@
 | [`takeover`](./takeover/SKILL.md) | "take over" | Finishes someone else's PR, branch, or agent thread, and keeps their credit. |
 | [`babysit-pr`](./babysit-pr/SKILL.md) | "babysit" | Watches a PR through CI and review bots, and fixes the real findings. |
 | [`modernize`](./modernize/SKILL.md) | "modernize" | Rebases an old PR and decides if it should still exist. |
+| [`catch-up`](./catch-up/SKILL.md) | "catch up" | Gets you back into an old thread: drops and cleans up obsolete work, or modernizes it and summarizes where it stands. |
 | [`leaving-pr-comments`](./leaving-pr-comments/SKILL.md) | (automatic) | Formats comments that an agent posts on your behalf. |
 
 Some skills call others:
 
-- `full-send` uses `sol-loop`, `file-pr`, and `babysit-pr`.
-- `full-stop` uses `full-send`.
+- `full-send` and `full-stop` use `babysit-pr`.
 - `takeover` uses `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`.
-- `file-pr`, `babysit-pr`, and `modernize` use `leaving-pr-comments`.
+- `file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`.
 
 ## Requirements
 

@@ -22,6 +22,7 @@ Skills for daily code work.
 - **[implement](./implement/SKILL.md)**: Build the work described by a spec or set of tickets, driving `/tdd` at pre-agreed seams and closing out with `/code-review` before committing.
 - **[implement-spec](./implement-spec/SKILL.md)**: Implement a whole spec on one integration branch. Works the tickets as a task graph, running implementer subagents across the ready frontier for maximum concurrency, then closes out with `/code-review`.
 - **[wayfinder](./wayfinder/SKILL.md)**: Plan a huge chunk of work, more than one agent session can hold, as a shared map of decision tickets on the issue tracker, and resolve them one at a time until the way to the destination is clear.
+- **[pr](./pr/SKILL.md)**: The shape a pull request body should take: a summary as the smallest visual that makes the change clear, before/after evidence that it works, and a merge-danger call (one-way or two-way door, plus blast radius).
 - **[retro](./retro/SKILL.md)**: Suggest improvements to the coding agent's environment (navigation, automated checks, coding standards, steering files, tooling) after a session, most severe first.
 
 **Model-invoked**
@@ -55,8 +56,11 @@ General workflow tools, not code-specific.
 ### In-progress
 
 - **[claude-handoff](./claude-handoff/SKILL.md)**: Hand the current conversation off to a fresh background agent that picks up the work immediately.
+- **[ea](./ea/SKILL.md)**: An executive assistant you hand anything to. It remembers what it learns, so you never manage its context. User-invoked.
 - **[loop-me](./loop-me/SKILL.md)**: Grill me about specs for the workflows I want to build, within this workspace.
+- **[perfect-docs](./perfect-docs/SKILL.md)**: The target state for a library's docs site (quick starts, Learn, Guides, Reference), with one home per fact, examples checked against the source, and every export covered. For writing, restructuring, or auditing docs.
 - **[setup-ts-deep-modules](./setup-ts-deep-modules/SKILL.md)**: Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.
+- **[software-factory](./software-factory/SKILL.md)**: Shared language for designing a software factory: the tasks it runs and the services it plugs into. User-invoked.
 - **[writing-beats](./writing-beats/SKILL.md)**: Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.
 - **[writing-fragments](./writing-fragments/SKILL.md)**: Writing, explore: mine raw fragments, no structure yet.
 - **[writing-shape](./writing-shape/SKILL.md)**: Writing, exploit: shape raw material into an article, paragraph by paragraph.
@@ -66,4 +70,3 @@ General workflow tools, not code-specific.
 - **[git-guardrails-claude-code](./git-guardrails-claude-code/SKILL.md)**: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute.
 - **[migrate-to-shoehorn](./migrate-to-shoehorn/SKILL.md)**: Migrate test files from `as` type assertions to `@total-typescript/shoehorn`.
 - **[scaffold-exercises](./scaffold-exercises/SKILL.md)**: Create exercise directory structures with sections, problems, solutions, and explainers that pass linting.
-- **[setup-pre-commit](./setup-pre-commit/SKILL.md)**: Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo.

@@ -44,7 +44,7 @@ cp -R tstack/skills/* ~/.claude/skills/   # Claude Code
 cp -R tstack/skills/* ~/.codex/skills/    # Codex
 ```
 
-The `skills` CLI should also work: `npx skills add t3dotgg/tstack`. Some of these skills call others: `full-send` uses `sol-loop`, `file-pr` and `babysit-pr`, and `takeover` uses `modernize`, `file-pr`, `babysit-pr` and `leaving-pr-comments`. Install those along with them.
+The `skills` CLI should also work: `npx skills add t3dotgg/tstack`. Some of these skills call others: `full-send` and `full-stop` use `babysit-pr`, `catch-up` uses `leaving-pr-comments`, and `takeover` uses `modernize`, `file-pr`, `babysit-pr` and `leaving-pr-comments`. Install those along with them.
 
 ## pstack/ — [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack)
 

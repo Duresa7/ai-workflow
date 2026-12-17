@@ -39,8 +39,8 @@ In progress: the [`human-voice`](work-in-progress/human-voice/README.md) suite, 
 
 | Owner | Repository | License | Templates |
 |---|---|---|---|
-| `mattpocock` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | 36 engineering, planning, and writing skills |
-| `t3dotgg` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | MIT | 9 pull request and workflow skills |
+| `mattpocock` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | 40 engineering, planning, and writing skills |
+| `t3dotgg` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | MIT | 10 pull request and workflow skills |
 | `emilkowalski` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | 21 UI and animation skills, plus two cheatsheets |
 | `cursor` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (pstack) | MIT | All 60 pstack skills, its two agents, its guide, and its automation pack |
 | `anthropics` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | `frontend-design` |
