@@ -8,7 +8,7 @@ the checkable subset of its mechanics is verified deterministically (see the tab
 which rules gate the exit code and which are advisory). The files here are *examples of that
 format*; copy one and edit it. They also serve as test fixtures: `scripts/check-style.test.js`
 resolves bare `--config` names against this directory and asserts on their contents, so editing
-or removing either file breaks the repository tests.
+or removing either file breaks `npm test`.
 
 ## Where encoded guides live
 
