@@ -34,6 +34,9 @@
 - **[pick-ui-library](./emil/pick-ui-library/SKILL.md)** — Have your agent pick the right library for the task based on trusted libraries, instead of hand-rolling a toast component or installing an abandoned package.
 - **[mobile-native](./emil/mobile-native/SKILL.md)** — Make your web app feel native on a phone: sticky hover states, tap highlight flashes, the `100vh` bug, inputs that zoom the page, laggy taps, safe areas, and the small fixes that separate a website from an app.
 - **[break-ui](./emil/break-ui/SKILL.md)** — Try to break the UI you built with worst-case data: long names, unusual emails, one-letter names, huge counts, empty lists, and long labels.
+- **[fix-layout-shift](./emil/fix-layout-shift/SKILL.md)** — Find and fix every layout shift: content that jumps when fonts, images, or data arrive, buttons that move right before you click, and shifts after interaction, with a before/after video of each fix.
+- **[interrupt-ui](./emil/interrupt-ui/SKILL.md)** — Interrupt every animation halfway and fix the ones that jump, restart, ignore clicks, or block the page.
+- **[ui-research](./emil/ui-research/SKILL.md)** — Research a UI question before building: measure how the best products and components solve it, then turn that into one recommendation with exact values, or a handoff prompt.
 - **[learn-taste](./emil/learn-taste/SKILL.md)** — Run at the end of a session to collect every design correction you made (including your own edits) and turn each one into a rule with its reason in `DESIGN.md`, so the next agent doesn't make the same mistake.
 - **[ask-sonner](./emil/ask-sonner/SKILL.md)** — Guide to working with [Sonner](https://sonner.emilkowal.ski): setup, styling, recipes, and fixes for the most common issues.
 - **[ask-emil](./emil/ask-emil/SKILL.md)** — Not sure which UI/animation skill to use? Describe your situation and it points you to the right skill or sequence of them, from idea to shipped.

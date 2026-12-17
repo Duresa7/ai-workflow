@@ -35,13 +35,13 @@ In progress: the [`human-voice`](work-in-progress/human-voice/README.md) suite, 
 
 ## Templates
 
-130 upstream skills from these repositories. [SOURCES.md](SOURCES.md) lists each one.
+138 upstream skills from these repositories. [SOURCES.md](SOURCES.md) lists each one.
 
 | Owner | Repository | License | Templates |
 |---|---|---|---|
 | `mattpocock` | [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | 40 engineering, planning, and writing skills |
 | `t3dotgg` | [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | MIT | 10 pull request and workflow skills |
-| `emilkowalski` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | 21 UI and animation skills, plus two cheatsheets |
+| `emilkowalski` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | MIT | 23 UI and animation skills, plus two cheatsheets |
 | `cursor` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (pstack) | MIT | All 60 pstack skills, its two agents, its guide, and its automation pack |
 | `anthropics` | [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | `frontend-design` |
 | `vercel-labs` | [vercel-labs/skills](https://github.com/vercel-labs/skills), [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) | MIT, Apache-2.0 | `find-skills`, `agent-desktop` |
